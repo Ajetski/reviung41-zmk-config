@@ -90,6 +90,18 @@
                         global-quick-tap;
                         bindings = <&kp>, <&kp>;
                 };
+
+                // macOS ignores the Voice Command usage (C_VOICE_COMMAND) from
+                // non-Apple keyboards, so tap Control twice instead. Set
+                // System Settings > Keyboard > Dictation > Shortcut to
+                // "Press Control Key Twice".
+                dictate: dictate {
+                        compatible = "zmk,behavior-macro";
+                        #binding-cells = <0>;
+                        wait-ms = <40>;
+                        tap-ms = <30>;
+                        bindings = <&macro_tap &kp LCTRL &kp LCTRL>;
+                };
         };
         keymap {
                 compatible = "zmk,keymap";
@@ -105,7 +117,7 @@
  
                 symbols {
                         bindings = <
-   &none &kp EXCL   &kp AT     &kp LBRC  &kp RBRC  &kp PIPE       &kp PLUS  &kp STAR   &kp PRCNT  &none     &none     &none
+   &none &kp EXCL   &kp AT     &kp LBRC  &kp RBRC  &kp PIPE       &kp PLUS  &kp STAR   &kp PRCNT  &none     &none     &dictate
    &none &kp CARET  &kp DLLR   &kp LPAR  &kp RPAR  &kp GRAVE      &kp UNDER &kp LBRC   &kp RBRC   &kp DQT   &kp SQT   &none
    &none &kp MINUS  &kp EQUAL  &kp LBKT  &kp RBKT  &kp TILDE      &kp AMPS  &kp LT     &kp GT     &kp HASH  &kp BSLH  &none
                                             &none  &none  &kp SPACE  &none  &none
