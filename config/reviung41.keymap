@@ -92,15 +92,37 @@
                 };
 
                 // macOS ignores the Voice Command usage (C_VOICE_COMMAND) from
-                // non-Apple keyboards, so tap Control twice instead. Set
-                // System Settings > Keyboard > Dictation > Shortcut to
-                // "Press Control Key Twice".
-                dictate: dictate {
+                // non-Apple keyboards, so dictation is toggled by tapping
+                // Control twice. Set System Settings > Keyboard > Dictation >
+                // Shortcut to "Press Control Key Twice".
+                //
+                // &dictate_ht works as the Mac's mic key does: a tap starts
+                // dictation and the next tap stops it; a hold dictates until
+                // the key is released.
+                dictate_toggle: dictate_toggle {
                         compatible = "zmk,behavior-macro";
                         #binding-cells = <0>;
                         wait-ms = <40>;
                         tap-ms = <30>;
                         bindings = <&macro_tap &kp LCTRL &kp LCTRL>;
+                };
+                dictate_hold: dictate_hold {
+                        compatible = "zmk,behavior-macro";
+                        #binding-cells = <0>;
+                        wait-ms = <40>;
+                        tap-ms = <30>;
+                        bindings
+                                = <&macro_tap &kp LCTRL &kp LCTRL>
+                                , <&macro_pause_for_release>
+                                , <&macro_tap &kp LCTRL &kp LCTRL>
+                                ;
+                };
+                dictate_ht: dictate_ht {
+                        compatible = "zmk,behavior-hold-tap";
+                        #binding-cells = <2>;
+                        flavor = "hold-preferred";
+                        tapping-term-ms = <200>;
+                        bindings = <&dictate_hold>, <&dictate_toggle>;
                 };
         };
         keymap {
@@ -117,7 +139,7 @@
  
                 symbols {
                         bindings = <
-   &none &kp EXCL   &kp AT     &kp LBRC  &kp RBRC  &kp PIPE       &kp PLUS  &kp STAR   &kp PRCNT  &none     &none     &dictate
+   &none &kp EXCL   &kp AT     &kp LBRC  &kp RBRC  &kp PIPE       &kp PLUS  &kp STAR   &kp PRCNT  &none     &none     &dictate_ht 0 0
    &none &kp CARET  &kp DLLR   &kp LPAR  &kp RPAR  &kp GRAVE      &kp UNDER &kp LBRC   &kp RBRC   &kp DQT   &kp SQT   &none
    &none &kp MINUS  &kp EQUAL  &kp LBKT  &kp RBKT  &kp TILDE      &kp AMPS  &kp LT     &kp GT     &kp HASH  &kp BSLH  &none
                                             &none  &none  &kp SPACE  &none  &none
